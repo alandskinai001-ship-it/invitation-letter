@@ -146,19 +146,23 @@ function tick(){
 }
 tick(); setInterval(tick,1000);
 
+<script>
 $("form").addEventListener("submit",function(e){
   e.preventDefault();
   var name=$("name").value.trim();
   if(!name){$("err").style.display="block";$("name").focus();return;}
   $("err").style.display="none";
+  
   var come=document.querySelector("input[name=come]:checked").value;
   var text=come==="yes"
     ? "سڵاو، من "+name+" دێم بۆ ئاهەنگی مارەبڕینی بەلێند و ئەوین. ژمارەی کەس: "+($("count").value||1)
     : "سڵاو، من "+name+" نەتوانم بێم. سوپاس بۆ بانگهێشتکردن.";
-  var note=$("note").value.trim(); if(note) text+="\n"+note;
-  var myphone ="9647507531059";
-  if(!CFG.whatsapp){alert("07507531059");return;}
-  window.open("https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent(text),"_blank");
+    
+  var note=$("note").value.trim(); 
+  if(note) text+="\n"+note;
+  
+  var myphone = "9647507531059";
+  window.open("https://wa.me/"+myphone+"?text="+encodeURIComponent(text),"_blank");
 });
 </script>
 </body>
